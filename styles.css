@@ -1,0 +1,743 @@
+/* ============================================================
+   Yu Zhou — Premium Coming Soon Landing Page
+   Template-ready, responsive, accessible
+   ============================================================ */
+
+/* =========================
+   1) ROOT VARIABLES
+   ========================= */
+:root {
+    --bg: #f3f1f6;
+    --panel: #35166f;
+    --panel-dark: #2a1258;
+    --text: #2d176d;
+    --text-soft: rgba(255, 255, 255, 0.88);
+    --white: #ffffff;
+    --line: rgba(255, 255, 255, 0.48);
+    --line-strong: rgba(255, 255, 255, 0.82);
+    --success: #baf3d1;
+    --error: #ffbdbd;
+    --font-display: "Raleway", sans-serif;
+    --font-mono: "Space Mono", monospace;
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+    --container: 1560px;
+    --space-1: 0.5rem;
+    --space-2: 0.75rem;
+    --space-3: 1rem;
+    --space-4: 1.25rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 2.5rem;
+    --space-8: 3rem;
+    --space-9: 4rem;
+    --space-10: 5rem;
+    --shadow-soft: 0 18px 60px rgba(36, 18, 79, 0.08);
+    --shadow-hover: 0 20px 60px rgba(20, 10, 50, 0.18);
+    --trans-fast: 0.2s ease;
+    --trans-med: 0.35s ease;
+    --trans-slow: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    --header-h: 84px;
+}
+
+/* =========================
+   2) RESET / BASE
+   ========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+video {
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   3) UTILITIES
+   ========================= */
+.container {
+    width: min(100% - 3rem, var(--container));
+    margin-inline: auto;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 9999;
+    background: var(--panel);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: top var(--trans-fast);
+}
+
+    .skip-link:focus {
+        top: 1rem;
+    }
+
+:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+/* =========================
+   4) HEADER
+   ========================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(243, 241, 246, 0.92);
+    backdrop-filter: blur(14px);
+}
+
+.header-inner {
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--text);
+    transition: opacity var(--trans-fast);
+}
+
+    .logo:hover {
+        opacity: 0.8;
+    }
+
+.logo-icon {
+    font-size: 1.35rem;
+}
+
+.logo-text {
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+    letter-spacing: 0.02em;
+}
+
+.site-nav .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity var(--trans-fast);
+}
+
+    .nav-link:hover,
+    .nav-link.active {
+        opacity: 0.75;
+    }
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    transition: background var(--trans-fast);
+}
+
+    .hamburger:hover {
+        background: rgba(45, 23, 109, 0.06);
+    }
+
+.hamburger-bar {
+    width: 22px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--text);
+    transition: transform var(--trans-med), opacity var(--trans-med);
+}
+
+.hamburger.is-open .hamburger-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.is-open .hamburger-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.is-open .hamburger-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+    display: none;
+    background: var(--bg);
+    border-top: 1px solid rgba(45, 23, 109, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--trans-med);
+}
+
+    .mobile-menu.is-open {
+        max-height: 240px;
+    }
+
+.mobile-nav-list {
+    padding: 1rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.mobile-nav-link {
+    display: inline-block;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================
+   5) HERO SECTION
+   ========================= */
+.hero-section {
+    padding: 1.1rem 0 2rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(380px, 1.45fr);
+    gap: 1.4rem;
+    align-items: stretch;
+}
+
+.hero-media,
+.hero-panel {
+    min-height: clamp(500px, 58vw, 745px);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.hero-media {
+    position: relative;
+    background: #ddd;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    transition: transform 0.8s ease;
+}
+
+.hero-media:hover .hero-video {
+    transform: scale(1.02);
+}
+
+.hero-media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.05) );
+    pointer-events: none;
+}
+
+.hero-panel {
+    background: var(--panel);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+}
+
+.hero-panel-inner {
+    width: 100%;
+    max-width: 980px;
+    padding: clamp(2rem, 4vw, 3.8rem) clamp(1.5rem, 4vw, 3.4rem);
+}
+
+.hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.8rem, 5.7vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+    max-width: 11ch;
+    color: var(--white);
+}
+
+.hero-description {
+    margin: clamp(2rem, 5vw, 9rem) 0 0;
+    max-width: 38ch;
+    font-size: clamp(0.92rem, 1.15vw, 1.18rem);
+    line-height: 1.8;
+    color: var(--text-soft);
+}
+
+/* =========================
+   6) FORM
+   ========================= */
+.newsletter-form {
+    margin-top: clamp(1.5rem, 2vw, 2.2rem);
+    max-width: 700px;
+}
+
+.form-group {
+    margin-bottom: 1.55rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.9rem;
+    font-size: clamp(0.8rem, 0.95vw, 1rem);
+    color: var(--text-soft);
+}
+
+.form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    color: var(--white);
+    padding: 0.6rem 0 0.85rem;
+    font-size: clamp(0.92rem, 1vw, 1rem);
+    outline: none;
+    transition: border-color var(--trans-fast), transform var(--trans-fast);
+    caret-color: var(--white);
+}
+
+    .form-input:focus {
+        border-bottom-color: var(--line-strong);
+    }
+
+.form-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1.7rem;
+}
+
+.form-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 0.18rem;
+    flex-shrink: 0;
+    border: 1.4px solid rgba(255, 255, 255, 0.7);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: border-color var(--trans-fast), background var(--trans-fast);
+}
+
+    .form-checkbox:checked {
+        background: var(--white);
+        border-color: var(--white);
+    }
+
+        .form-checkbox:checked::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 4px;
+            height: 9px;
+            border: 2px solid var(--panel);
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+        }
+
+    .form-checkbox:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 3px;
+    }
+
+.form-checkbox-label {
+    color: var(--text-soft);
+    font-size: clamp(0.8rem, 0.95vw, 1rem);
+    line-height: 1.6;
+}
+
+.form-message {
+    min-height: 1.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity var(--trans-fast), transform var(--trans-fast);
+}
+
+    .form-message.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .form-message.success {
+        color: var(--success);
+    }
+
+    .form-message.error {
+        color: var(--error);
+    }
+
+.btn-submit {
+    position: relative;
+    min-width: clamp(220px, 30vw, 340px);
+    min-height: 54px;
+    padding: 0.95rem 2rem;
+    border-radius: var(--radius-pill);
+    background: #ece9f1;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    font-size: 0.98rem;
+    transition: transform var(--trans-fast), box-shadow var(--trans-fast), background var(--trans-fast);
+}
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        background: var(--white);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .btn-submit:active {
+        transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+        cursor: not-allowed;
+        opacity: 0.88;
+    }
+
+.btn-loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(45, 23, 109, 0.2);
+    border-top-color: var(--text);
+    border-radius: 50%;
+    display: none;
+    animation: spin 0.75s linear infinite;
+}
+
+.btn-submit.is-loading .btn-loader {
+    display: inline-block;
+}
+
+.btn-submit.is-loading .btn-text {
+    opacity: 0.85;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   7) FOOTER
+   ========================= */
+.site-footer {
+    padding: 1.25rem 0 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.footer-list,
+.footer-address {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-style: normal;
+}
+
+.footer-link,
+.footer-contact-item,
+.footer-copy p {
+    font-size: clamp(0.8rem, 0.9vw, 0.95rem);
+    line-height: 1.55;
+}
+
+.footer-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity var(--trans-fast);
+}
+
+    .footer-link:hover {
+        opacity: 0.75;
+    }
+
+.footer-link-strong {
+    font-weight: 700;
+}
+
+.footer-copy {
+    justify-self: end;
+    text-align: left;
+}
+
+/* =========================
+   8) REVEAL ANIMATION
+   ========================= */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity var(--trans-slow), transform var(--trans-slow);
+}
+
+    .reveal-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.reveal-delay-1 {
+    transition-delay: 0.12s;
+}
+
+/* =========================
+   9) TABLET
+   ========================= */
+@media (max-width: 1200px) {
+    .hero-grid {
+        grid-template-columns: 1fr 1.2fr;
+    }
+
+    .hero-panel-inner {
+        padding: 2.2rem 2rem;
+    }
+
+    .hero-description {
+        margin-top: 3.25rem;
+    }
+}
+
+/* =========================
+   10) SMALL TABLET
+   ========================= */
+@media (max-width: 960px) {
+    :root {
+        --header-h: 74px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-media,
+    .hero-panel {
+        min-height: auto;
+    }
+
+    .hero-media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero-panel {
+        min-height: 540px;
+    }
+
+    .hero-title {
+        max-width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem 2.5rem;
+    }
+
+    .footer-copy {
+        justify-self: start;
+    }
+}
+
+/* =========================
+   11) MOBILE
+   ========================= */
+@media (max-width: 768px) {
+    .container {
+        width: min(100% - 1.5rem, var(--container));
+    }
+
+    .site-nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: inline-flex;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .hero-section {
+        padding: 0.75rem 0 1.5rem;
+    }
+
+    .hero-grid {
+        gap: 1rem;
+    }
+
+    .hero-media {
+        aspect-ratio: 1 / 1;
+        min-height: unset;
+    }
+
+    .hero-panel {
+        min-height: auto;
+    }
+
+    .hero-panel-inner {
+        padding: 1.6rem 1.3rem 1.8rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.3rem, 10vw, 3.4rem);
+        line-height: 0.98;
+    }
+
+    .hero-description {
+        margin-top: 2rem;
+        font-size: 0.92rem;
+        line-height: 1.75;
+    }
+
+    .newsletter-form {
+        margin-top: 1.6rem;
+    }
+
+    .btn-submit {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .site-footer {
+        padding-bottom: 2.2rem;
+    }
+}
+
+/* =========================
+   12) SMALL MOBILE
+   ========================= */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.15rem;
+        letter-spacing: -0.05em;
+    }
+
+    .logo-text {
+        font-size: 0.98rem;
+    }
+
+    .form-checkbox-row {
+        gap: 0.7rem;
+    }
+}
+
+/* =========================
+   13) REDUCED MOTION
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .hero-video {
+        transform: none !important;
+    }
+}

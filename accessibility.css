@@ -1,0 +1,118 @@
+/* ============================================================
+   Yu Zhou – accessibility.css
+   Styles for accessibility-statement.html
+   ============================================================ */
+
+/* ── Main content area ── */
+.access-main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 4rem;
+}
+
+/* ── Article wrapper ── */
+.access-article {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpAccess 0.55s ease 0.1s forwards;
+}
+
+@keyframes fadeUpAccess {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Page title ── */
+.access-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--color-purple);
+  line-height: 1.15;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.01em;
+}
+
+/* ── Section ── */
+.access-section {
+  margin-bottom: 2.8rem;
+  padding-bottom: 2.8rem;
+  border-bottom: 1px solid rgba(44, 26, 107, 0.1);
+}
+.access-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ── Section heading ── */
+.access-section-heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  color: var(--color-purple);
+  line-height: 1.3;
+  margin-bottom: 1.1rem;
+  letter-spacing: -0.005em;
+}
+
+/* ── Body text ── */
+.access-body {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--color-purple);
+  margin-bottom: 1rem;
+}
+.access-body:last-child { margin-bottom: 0; }
+.access-body strong {
+  font-weight: 700;
+}
+
+/* ── Lists ── */
+.access-list {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--color-purple);
+  padding-left: 1.4rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+  list-style: disc;
+}
+.access-list li { margin-bottom: 0.35rem; }
+.access-list:last-child { margin-bottom: 0; }
+
+/* ── Inline links ── */
+.access-inline-link {
+  color: var(--color-purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  transition: color var(--trans-fast);
+}
+.access-inline-link:hover { color: var(--color-purple-light); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .access-main {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+}
+@media (max-width: 480px) {
+  .access-main {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .access-article {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

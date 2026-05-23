@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Yu Zhou – A New Experience is Coming Soon</title>
+    <meta name="description"
+          content="Yu Zhou is launching soon. Join our newsletter for exclusive updates on our launch and special offers." />
+    <meta name="keywords"
+          content="Yu Zhou, coming soon, newsletter, launch, creative brand, modern landing page" />
+    <meta name="author" content="Yu Zhou" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.yuzhou.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.yuzhou.com/" />
+    <meta property="og:title" content="Yu Zhou – A New Experience is Coming Soon" />
+    <meta property="og:description"
+          content="Join our newsletter and get exclusive updates on our launch and special offers." />
+    <meta property="og:image" content="https://www.yuzhou.com/og-image.jpg" />
+    <meta property="og:site_name" content="Yu Zhou" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@yuzhou" />
+    <meta name="twitter:title" content="Yu Zhou – Coming Soon" />
+    <meta name="twitter:description"
+          content="Join our newsletter and get exclusive updates on our launch and special offers." />
+    <meta name="twitter:image" content="https://www.yuzhou.com/og-image.jpg" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#2d176d" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+          integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Yu Zhou",
+          "url": "https://www.yuzhou.com",
+          "logo": "https://www.yuzhou.com/logo.png",
+          "sameAs": [
+            "https://twitter.com/yuzhou",
+            "https://facebook.com/yuzhou",
+            "https://instagram.com/yuzhou"
+          ]
+        }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="Yu Zhou home">
+                <span class="logo-icon" aria-hidden="true">
+                    <i class="fa-solid fa-globe"></i>
+                </span>
+                <span class="logo-text">Yu Zhou</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger"
+                    id="hamburger"
+                    type="button"
+                    aria-label="Toggle mobile menu"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+
+        <nav class="mobile-menu"
+             id="mobile-menu"
+             aria-label="Mobile navigation"
+             aria-hidden="true">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html" class="mobile-nav-link active" aria-current="page">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main id="main-content">
+        <section class="hero-section">
+            <div class="container hero-grid">
+
+                <!-- Left media -->
+                <div class="hero-media reveal-up">
+                    <video class="hero-video"
+                           autoplay
+                           muted
+                           loop
+                           playsinline
+                           poster="video-poster.jpg"
+                           aria-hidden="true">
+                        <source src="hero-video.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="hero-media-overlay" aria-hidden="true"></div>
+                </div>
+
+                <!-- Right content -->
+                <div class="hero-panel reveal-up reveal-delay-1">
+                    <div class="hero-panel-inner">
+                        <h1 class="hero-title">
+                            A New Experience<br />
+                            is Coming Soon
+                        </h1>
+
+                        <p class="hero-description">
+                            Join our newsletter and get exclusive updates on our launch and special offers
+                        </p>
+
+                        <form id="newsletter-form"
+                              class="newsletter-form"
+                              aria-label="Newsletter subscription form"
+                              novalidate>
+                            <div class="form-group">
+                                <label for="email-input" class="form-label">Email address *</label>
+                                <input type="email"
+                                       id="email-input"
+                                       name="email"
+                                       class="form-input"
+                                       autocomplete="email"
+                                       inputmode="email"
+                                       spellcheck="false"
+                                       autocapitalize="none"
+                                       required
+                                       aria-describedby="email-hint" />
+                                <span id="email-hint" class="sr-only">
+                                    Please enter a valid email address.
+                                </span>
+                            </div>
+
+                            <div class="form-checkbox-row">
+                                <input type="checkbox"
+                                       id="subscribe-checkbox"
+                                       name="subscribe"
+                                       class="form-checkbox"
+                                       required />
+                                <label for="subscribe-checkbox" class="form-checkbox-label">
+                                    Yes, I want to subscribe to your newsletter *
+                                </label>
+                            </div>
+
+                            <div id="form-message" class="form-message" aria-live="polite"></div>
+
+                            <button type="submit" class="btn-submit" id="submit-btn">
+                                <span class="btn-text">Join Now</span>
+                                <span class="btn-loader" aria-hidden="true"></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <nav aria-label="Social media links">
+                    <ul class="footer-list">
+                        <li><a href="https://twitter.com/yuzhou" class="footer-link" target="_blank" rel="noopener noreferrer">X</a></li>
+                        <li><a href="https://facebook.com/yuzhou" class="footer-link" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://instagram.com/yuzhou" class="footer-link" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-col">
+                <ul class="footer-list">
+                    <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="accessibility-statement.html" class="footer-link">Accessibility Statement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <address class="footer-address">
+                    <a href="tel:+11234567890" class="footer-contact-item">123-456-7890</a>
+                    <a href="mailto:hello@yuzhou.com" class="footer-contact-item">hello@yuzhou.com</a>
+                    <span class="footer-contact-item">
+                        500 Terry Francine Street<br />
+                        San Francisco, CA 94158
+                    </span>
+                </address>
+            </div>
+
+            <div class="footer-col footer-copy">
+                <p>
+                    © 2035 by Yu Zhou.<br />
+                    Developed by
+                    <a href="https://github.com/ainycodes07/"
+                       class="footer-link footer-link-strong"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Qurat Ul Ain
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
